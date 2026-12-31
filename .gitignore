@@ -17,6 +17,7 @@ web/data/
 *.webm
 /体育馆.html
 /示例/
+/.venv/
 
 /首屏/*.jpg
 /首屏背景/*.jpg

@@ -303,7 +303,7 @@ def main():
     ) as bundle:
         for name in ["index.html", "hero.mp4", "poster.jpg"]:
             bundle.write(out / name, name)
-        bundle.write("../数据/assets/robots/UNITREE-LICENSE.txt", "UNITREE-LICENSE.txt")
+        bundle.write("assets/robots/UNITREE-LICENSE.txt", "UNITREE-LICENSE.txt")
 
 
 if __name__ == "__main__":

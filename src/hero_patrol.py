@@ -338,7 +338,7 @@ def main():
     ) as z:
         for name in ["index.html", "hero.mp4", "poster.jpg"]:
             z.write(folder / name, name)
-        z.write("../数据/assets/robots/UNITREE-LICENSE.txt", "UNITREE-LICENSE.txt")
+        z.write("assets/robots/UNITREE-LICENSE.txt", "UNITREE-LICENSE.txt")
 
 
 if __name__ == "__main__":

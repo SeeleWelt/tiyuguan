@@ -10,13 +10,13 @@ from bpy_extras.object_utils import world_to_camera_view
 from mathutils import Quaternion, Vector
 
 out = Path("build/go2").resolve()
-out.mkdir(exist_ok=True)
+out.mkdir(parents=True, exist_ok=True)
 args = sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else []
 test = "--test" in args
 bridges = "--bridges" in args
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.ops.import_scene.gltf(
-    filepath=str(Path("../数据/assets/robots/unitree-go2.glb").resolve())
+    filepath=str(Path("assets/robots/unitree-go2.glb").resolve())
 )
 scene = bpy.context.scene
 scene.render.engine = "CYCLES"

@@ -1,0 +1,22 @@
+{
+  "web/data/2800000.bin": {
+    "size": 60800000,
+    "sha256": "bba6fe0c3ad56bb64321ce5ea6aafb7d272470978b4af00e3b27d9b12257fb6c"
+  },
+  "web/data/6200000.bin": {
+    "size": 108800000,
+    "sha256": "3a5bc1fd39ca6cf459a879b412904385010e13e3a435755d0c54741c5a6a1c04"
+  },
+  "web/data/900000.bin": {
+    "size": 28800000,
+    "sha256": "f9b9ee583bc27c929c208d60ce9dbf8746ed2b7d3e4e612880cb2d00fe20a999"
+  },
+  "web/data/labels.u16": {
+    "size": 51364276,
+    "sha256": "d96ee8ceb6ac14b3b04e16bd3867b5e06913fff6e77653756ff4cc27db926269"
+  },
+  "web/data/objects.json": {
+    "size": 39209,
+    "sha256": "b59beb8f3ab670c50dac999fd832730047ec02b692368f22c53569141f3174c5"
+  }
+}

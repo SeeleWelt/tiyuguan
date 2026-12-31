@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "files": [
+    {
+      "path": "assets/robots/README.md",
+      "size": 477,
+      "sha256": "b8a814e05a972ce23ff17b0a3fb76df9e3a70b146d2f431300141329a2b90a9b"
+    },
+    {
+      "path": "assets/robots/UNITREE-LICENSE.txt",
+      "size": 1537,
+      "sha256": "7e2dfda59b98e38d123f539b59ecb637ffd8908d19e09f7765884a309f010d40"
+    },
+    {
+      "path": "assets/robots/unitree-go2.glb",
+      "size": 18797960,
+      "sha256": "0b321999333b4d1fb28c1771fb3647be2059cb421e7f0fc00422fb1c09b9c49a"
+    },
+    {
+      "path": "assets/scene/labels.u16.gz",
+      "size": 1094493,
+      "sha256": "57aac46f7b8be920c2d57158d18f6f9f9340d6f2f72ee43238b455b3166cda3b"
+    },
+    {
+      "path": "assets/scene/objects.json",
+      "size": 39209,
+      "sha256": "b59beb8f3ab670c50dac999fd832730047ec02b692368f22c53569141f3174c5"
+    },
+    {
+      "path": "assets/scene/runtime.json",
+      "size": 680,
+      "sha256": "c66336906bd9e433814ad79ceb7a23608e601091a296a800f06faa3a258afdb4"
+    },
+    {
+      "path": "assets/source/体育馆.sog",
+      "size": 330964976,
+      "sha256": "2973ebfdd770545808e360a73c68ff8a819c39a041b91b1ba3a8159f2b2d7963"
+    }
+  ]
+}

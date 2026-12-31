@@ -1,0 +1,13 @@
+{
+  "name": "tiyuguan",
+  "private": true,
+  "version": "1.0.0",
+  "description": "体育馆场景查看器与交付校验",
+  "scripts": {
+    "test": "node src/check.cjs",
+    "check:delivery": "python3 src/check_delivery.py"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.0"
+  }
+}

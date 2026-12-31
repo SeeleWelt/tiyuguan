@@ -2,6 +2,7 @@ const { chromium } = require('playwright-core'),
   assert = require('node:assert/strict'),
   fs = require('node:fs')
 ;(async () => {
+  fs.mkdirSync('build', { recursive: true })
   const browser = await chromium.launch({
     channel: 'chrome',
     headless: true,

@@ -1,6 +1,32 @@
 # 体育馆 · 分割、测量、物理与运镜
 
-双击本目录的 **体育馆.html**，使用 Chrome 或 Edge 打开。页面可离线使用，无需登录。保留同目录的 web/data 可以直接下载完整分割索引。看成片可打开 **体育馆运镜示例.mp4**，时长 31 秒，1920 × 1080，24 fps，无音轨。示例目录中有实景、语义色、隔离和分镜截图。
+仓库以一份原始 SOG 模型为场景数据来源，保存查看器源码、压缩分割标签，以及巡检制作所用的机器人模型和许可。首次启动从 SOG 在本地生成预览数据，之后直接使用缓存。
+
+## 下载与打开
+
+SOG 和机器人模型通过 Git LFS 保存。安装 [Git LFS](https://git-lfs.com/) 后执行以下命令，使用 Git 克隆以获取模型。
+
+```sh
+git lfs install
+git clone https://github.com/SeeleWelt/tiyuguan.git
+cd tiyuguan
+git lfs pull
+python3 src/check_delivery.py
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install -r requirements.txt
+python3 src/serve.py
+```
+
+已有克隆可运行 `git pull` 和 `git lfs pull` 更新。下载 GitHub 的源码 ZIP 时，模型可能只是 LFS 指针文件，推荐按上面的命令克隆。
+
+下载内容约 351 MB，其中原始 `assets/source/体育馆.sog` 为 331 MB，Go2 模型约 19 MB，压缩分割标签约 1.1 MB，其余为代码和元数据。`check_delivery.py` 核对这些资产的大小和 SHA-256。
+
+Mac 也可双击 **启动体育馆.command**，脚本会在本目录创建 Python 虚拟环境、安装生成依赖并启动页面。首次生成需几分钟和约 2 GB 本地工作空间，生成后自动打开 [体育馆交互查看器](http://127.0.0.1:8000/)。页面无需登录，模型在本机处理。端口冲突时运行 `python3 src/serve.py --port 8001`。
+
+需要双击打开的离线单文件时，运行 `python3 src/prepare.py --standalone`，然后用 Chrome 或 Edge 打开生成的 **体育馆.html**。这份约 265 MB 的 HTML 内嵌了预览数据，只在本地生成。保留同目录的 web/data 可以下载完整分割索引。
+
+视频、海报、示例截图、ZIP 和所有构建缓存不上传。下文的成片与首屏页面是可选制作流程，生成视频后才能播放首屏模板。
 
 ## 浏览与检查
 
@@ -23,12 +49,15 @@ web/data/labels.u16 包含全部 25,682,138 个源高斯的原序标签，小端
 
 ## 从原件重建
 
-本仓库独立保存体育馆目录的源码、网页模板和说明。原始场景、构建缓存、生成的场景数据、离线 HTML、视频、海报、示例截图及 ZIP 部署包不纳入 Git。克隆仓库后需自行准备原件并按下列步骤生成。四足机器人巡检版本还需要单独准备 Go2 模型及其许可，相关脚本沿用相对于体育馆目录的 `../数据/assets/robots/` 路径，该目录不在本仓库内。
+原始场景保存为 `assets/source/体育馆.sog`，摘要与分割规则对应的源文件一致。Go2 模型及许可保存在 `assets/robots/`，脚本均从仓库内读取，无需上级目录的其他项目。
 
-仓库保存场景专用代码，原件和生成物仅在本地。需要 Python 3.9 及以上、NumPy、SciPy、带 WebP 的 Pillow、支持半精度浮点的 Clang 和 FFmpeg。以下命令在体育馆目录执行。脚本会先检查输入摘要。工作目录需预留约 4 GB。
+只使用交互查看器时，启动脚本会自动恢复原序标签、对齐场景并生成三级预览，不需要运行分割算法，也不生成完整视频渲染缓冲。
+
+`build/` 中的解码数组、渲染器二进制和原始逐帧 RGB 缓存不提交。以下步骤用于重新分割、生成离线查看器及制作运镜视频。需要 Python 3.9 及以上、NumPy、SciPy、带 WebP 的 Pillow、支持半精度浮点的 Clang 和 FFmpeg。以下命令在仓库根目录执行。脚本会先检查输入摘要。工作目录需预留约 4 GB。
 
 ```sh
-python3 src/decode.py /path/to/体育馆.sog
+python3 -m pip install -r requirements.txt
+python3 src/decode.py assets/source/体育馆.sog
 python3 src/segment.py
 python3 src/pack.py
 python3 src/validate.py
@@ -38,7 +67,7 @@ python3 src/movie.py --preview
 python3 src/movie.py
 ```
 
-使用项目的 playwright-core 和 Chrome 时，可通过 `node src/check.cjs` 测试离线网页。自定义成片可运行 `python3 src/movie.py 轨迹.json --output 新视频.mp4`。
+安装 Node.js 20 及以上与 Chrome 后，执行 `npm ci`，生成离线 HTML 后运行 `npm test` 可检查模型加载、对象选择、测量、物理参数导出和运镜。启动查看器服务器后可运行 `npm test -- http://127.0.0.1:8000/` 检查网页版本。自定义成片可运行 `python3 src/movie.py 轨迹.json --output 新视频.mp4`。默认运镜成片为 `体育馆运镜示例.mp4`，31 秒、1920 × 1080、24 fps，无音轨。
 
 ## 首屏宣传片
 
@@ -80,7 +109,7 @@ python3 src/movie.py
 
 打开 `首屏巡检/index.html` 查看 30 秒静音循环。高清版、网页视频和海报保存在同一目录。此版本保留粒子、语义分割和挑棚测量，在第四轮预编排问答中切回主场跑道。最后一段改为四足机器人按指定路线绕过路锥。原来的对话版独立保留。
 
-低机位背景取自体育馆看台。跑道近景、标线和路锥为新建三维几何，位置和尺度用于构图。机器人使用项目已有的 [Go2 三维模型](../数据/assets/robots/README.md)，部署包附带[许可](../数据/assets/robots/UNITREE-LICENSE.txt)。逐帧解算四腿关节，落地时锁定足端位置。蓝圈和右上角接触状态取自预设步态。
+低机位背景取自体育馆看台。跑道近景、标线和路锥为新建三维几何，位置和尺度用于构图。机器人使用仓库内的 [Go2 三维模型](assets/robots/README.md)，部署包附带[许可](assets/robots/UNITREE-LICENSE.txt)。逐帧解算四腿关节，落地时锁定足端位置。蓝圈和右上角接触状态取自预设步态。
 
 静摩擦系数 0.83 来自物理编辑器的塑胶材料初值。按平面质点近似，沿跑道纵向匀速，横向加速度取预设轨迹对时间的二阶导数，所需摩擦系数取横向加速度绝对值除以 9.81。此估算忽略单脚载荷分配及竖向加速度。路线和步态为动画设定，未连接实机、在线模型或动力学控制器，未验证现场通行性。
 
