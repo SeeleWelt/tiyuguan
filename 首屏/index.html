@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>让 AI 读懂物理世界 · 体育馆原型演示</title>
+<style>
+  * {box-sizing:border-box}
+  body {margin:0;background:#030810;overflow:hidden}
+  video {display:block;width:100vw;height:100vh;height:100dvh;object-fit:contain}
+  button {position:fixed;bottom:5%;right:4%;border:1px solid #e5f7ff77;border-radius:50%;color:white;
+          width:46px;height:46px;display:grid;place-items:center;cursor:pointer;background:#040e1dcc;
+          opacity:0;transition:opacity .25s}
+  button:focus-visible,button:hover,body.active button,body.paused button {opacity:1}
+  .play,body.paused .pause {display:none}
+  body.paused .play {display:block}
+</style>
+<video muted playsinline loop preload="auto" poster="poster.jpg" src="hero.mp4"
+  aria-label="体育馆原型演示。粒子汇聚成实景，语义分割标出挑棚、看台与跑道，西侧挑棚单独展示钢材的仿真参数。"></video>
+<button aria-label="播放" type="button">
+  <svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+    <path class="play" d="M5 2 L18 10 L5 18Z"/><path class="pause" d="M4 2H8V18H4Z M12 2H16V18H12Z"/>
+  </svg>
+</button>
+<script>
+  const film = document.querySelector('video'), control = document.querySelector('button')
+  function statusChanged() {
+    document.body.classList.toggle('paused', film.paused)
+    control.setAttribute('aria-label', film.paused ? '播放' : '暂停')
+  }
+  function toggle() { if (film.paused) film.play().catch(statusChanged); else film.pause() }
+  control.onclick = film.onclick = toggle
+  film.onplay = film.onpause = statusChanged
+  statusChanged()
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) film.play().catch(statusChanged)
+  let timer
+  document.onpointermove = () => {
+    clearTimeout(timer)
+    document.body.classList.add('active')
+    timer = setTimeout(() => document.body.classList.remove('active'), 1400)
+  }
+  document.onkeydown = e => {
+    if (e.code === 'Space' && e.target !== control) { e.preventDefault(); toggle() }
+  }
+</script>
+</html>

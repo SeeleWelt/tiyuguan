@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>体育馆 · 无字首屏背景 · 原型演示</title>
+<style>
+  body {margin:0;background:#030810;overflow:hidden}
+  video {width:100vw;height:100vh;height:100dvh;display:block;object-fit:cover;cursor:pointer}
+  video:focus-visible {outline:2px solid #73dcff;outline-offset:-3px}
+  @media (max-aspect-ratio: 4/3), (min-aspect-ratio: 21/9) {
+    video {object-fit:contain}
+  }
+</style>
+<video muted playsinline loop preload="auto" poster="poster.jpg" src="hero.mp4"
+       tabindex="0" role="button" aria-label="播放或暂停体育馆演示" aria-describedby="description"></video>
+<p hidden id="description">原型演示。粒子聚合成体育馆，园区按区域分色，挑棚显示纵横尺寸线，金属球落下回弹。刻度采用模型单位，接触波纹为示意动画。</p>
+<script>
+  const video = document.querySelector('video')
+  const preference = matchMedia('(prefers-reduced-motion: reduce)')
+  function play() {video.play().catch(() => video.pause())}
+  function toggle() {if (video.paused) play(); else video.pause()}
+  function update() {video.setAttribute('aria-pressed',String(!video.paused))}
+  video.onpause = video.onplay = update
+  video.onclick = toggle
+  document.onkeydown = e => {
+    if (!e.repeat && ['Space','Enter'].includes(e.code)) {e.preventDefault(); toggle()}
+  }
+  preference.onchange = () => {if (preference.matches) video.pause()}
+  update()
+  if (!preference.matches) play()
+</script>
+</html>

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>体育馆 · AI Chat 场景分析 · 原型演示</title>
+<style>
+  body {margin:0;background:#030810;overflow:hidden}
+  video {width:100vw;height:100vh;height:100dvh;display:block;object-fit:contain;cursor:pointer}
+  video:focus-visible {outline:2px solid #73dcff;outline-offset:-3px}
+</style>
+<video muted playsinline loop preload="auto" poster="poster.jpg" src="hero.mp4"
+       tabindex="0" role="button" aria-label="播放或暂停体育馆场景对话" aria-describedby="description"></video>
+<p hidden id="description">蓝天白云下，粒子逐渐还原体育园区。18 个对象按语义分色并标注名称。三轮预编排的 AI 对话依次定位跑道、比较主场两侧挑棚、查询西侧挑棚的材质与尺寸。镜头推进至西侧挑棚，显示跨度、宽度、钢材参数和金属球回弹。长度未做米制校准，物理参数采用仿真设定。</p>
+<script>
+  const video = document.querySelector('video')
+  const preference = matchMedia('(prefers-reduced-motion: reduce)')
+  function play() {video.play().catch(() => video.pause())}
+  function toggle() {if (video.paused) play(); else video.pause()}
+  function update() {video.setAttribute('aria-pressed',String(!video.paused))}
+  video.onpause = video.onplay = update
+  video.onclick = toggle
+  document.onkeydown = e => {
+    if (!e.repeat && ['Space','Enter'].includes(e.code)) {e.preventDefault(); toggle()}
+  }
+  preference.onchange = () => {if (preference.matches) video.pause()}
+  update()
+  if (!preference.matches) play()
+</script>
+</html>
